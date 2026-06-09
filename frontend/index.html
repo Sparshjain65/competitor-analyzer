@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Competitor Analysis + Search Intent Analyzer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">AnalyzerAI</span>
+    </div>
+    <nav class="sidebar__nav">
+      <button class="nav-item active" data-tab="keywords">
+        <span class="nav-icon">⌖</span> Keyword Research
+      </button>
+      <button class="nav-item" data-tab="intent">
+        <span class="nav-icon">◎</span> Intent Classifier
+      </button>
+      <button class="nav-item" data-tab="competitors">
+        <span class="nav-icon">⊞</span> Competitor Analysis
+      </button>
+      <button class="nav-item" data-tab="gaps">
+        <span class="nav-icon">◇</span> Gap Finder
+      </button>
+      <button class="nav-item" data-tab="scraper">
+        <span class="nav-icon">⊡</span> URL Scraper
+      </button>
+    </nav>
+    <div class="sidebar__footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Connecting…</span>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ── Keywords ── -->
+    <section class="panel active" id="panel-keywords">
+      <div class="panel__header">
+        <h1>Keyword Research</h1>
+        <p>Discover high-opportunity keywords with intent, volume, and difficulty scores.</p>
+      </div>
+      <div class="input-group">
+        <input type="text" id="kw-input" placeholder="Enter a topic or seed keyword (e.g. email marketing)" />
+        <button class="btn-primary" onclick="App.keywords()">Analyze</button>
+      </div>
+      <div class="loader" id="kw-loader">
+        <div class="loader__bar"></div>
+        <span>Analyzing keywords…</span>
+      </div>
+      <div class="result-area" id="kw-result"></div>
+    </section>
+
+    <!-- ── Intent ── -->
+    <section class="panel" id="panel-intent">
+      <div class="panel__header">
+        <h1>Intent Classifier</h1>
+        <p>Classify any search query into informational, navigational, commercial, or transactional intent.</p>
+      </div>
+      <div class="input-group">
+        <input type="text" id="intent-input" placeholder="Paste a search query (e.g. best CRM software for startups)" />
+        <button class="btn-primary" onclick="App.intent()">Classify</button>
+      </div>
+      <div class="loader" id="intent-loader">
+        <div class="loader__bar"></div>
+        <span>Classifying intent…</span>
+      </div>
+      <div class="result-area" id="intent-result"></div>
+    </section>
+
+    <!-- ── Competitors ── -->
+    <section class="panel" id="panel-competitors">
+      <div class="panel__header">
+        <h1>Competitor Analysis</h1>
+        <p>Compare your content strategy against top competitors in your niche.</p>
+      </div>
+      <div class="input-group">
+        <input type="text" id="comp-input" placeholder="Enter your niche (e.g. SaaS project management)" />
+        <button class="btn-primary" onclick="App.competitors()">Compare</button>
+      </div>
+      <div class="loader" id="comp-loader">
+        <div class="loader__bar"></div>
+        <span>Analyzing competitors…</span>
+      </div>
+      <div class="result-area" id="comp-result"></div>
+    </section>
+
+    <!-- ── Gaps ── -->
+    <section class="panel" id="panel-gaps">
+      <div class="panel__header">
+        <h1>Gap Finder</h1>
+        <p>Surface untapped keyword opportunities your competitors rank for — but you don't.</p>
+      </div>
+      <div class="input-group">
+        <input type="text" id="gap-input" placeholder="Enter your niche (e.g. B2B content marketing)" />
+        <button class="btn-primary" onclick="App.gaps()">Find Gaps</button>
+      </div>
+      <div class="loader" id="gap-loader">
+        <div class="loader__bar"></div>
+        <span>Scanning for gaps…</span>
+      </div>
+      <div class="result-area" id="gap-result"></div>
+    </section>
+
+    <!-- ── Scraper ── -->
+    <section class="panel" id="panel-scraper">
+      <div class="panel__header">
+        <h1>URL Scraper</h1>
+        <p>Fetch and analyze any competitor URL for SEO signals, structure, and content metrics.</p>
+      </div>
+      <div class="input-group">
+        <input type="text" id="scrape-input" placeholder="https://competitor.com/blog/their-post" />
+        <button class="btn-primary" onclick="App.scrape()">Scrape</button>
+      </div>
+      <div class="loader" id="scrape-loader">
+        <div class="loader__bar"></div>
+        <span>Fetching URL…</span>
+      </div>
+      <div class="result-area" id="scrape-result"></div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
